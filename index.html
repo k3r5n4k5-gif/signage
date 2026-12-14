@@ -60,22 +60,19 @@ body{background:#fff;color:var(--ink);font-family:"Noto Sans JP",sans-serif}
 @keyframes drift{from{transform:skewX(-14deg) translateX(calc(var(--u)*-4))}to{transform:skewX(-14deg) translateX(calc(var(--u)*4))}}
 /* 流れる斜線 */
 .bg .lines{position:absolute;inset:0;background:repeating-linear-gradient(-76deg,rgba(29,95,191,.07) 0 2px,transparent 2px calc(var(--u)*5));
-  mask-image:linear-gradient(90deg,transparent 30%,#000 75%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);
-  animation:flow 6s linear infinite}
-@keyframes flow{to{background-position:calc(var(--u)*20.6) 0}}
+  mask-image:linear-gradient(90deg,transparent 30%,#000 75%);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
 /* ふわふわ浮かぶ図形 */
 .bg .sh{position:absolute;border:2px solid rgba(29,95,191,.22);animation:float 16s ease-in-out infinite}
-.bg .s1{width:calc(var(--u)*7);height:calc(var(--u)*7);right:12%;top:28%;transform:rotate(45deg)}
+.bg .s1{width:calc(var(--u)*7);height:calc(var(--u)*7);right:12%;top:28%}
 .bg .s2{width:calc(var(--u)*4);height:calc(var(--u)*4);right:30%;top:70%;border-radius:50%;border-color:rgba(255,180,0,.6);animation-duration:12s;animation-delay:-4s}
 .bg .s3{width:calc(var(--u)*11);height:calc(var(--u)*11);right:4%;top:62%;border-radius:50%;animation-duration:20s;animation-delay:-8s}
 .bg .s4{width:calc(var(--u)*3);height:calc(var(--u)*3);right:40%;top:22%;background:rgba(29,95,191,.15);border:none;animation-duration:14s;animation-delay:-2s}
-@keyframes float{0%,100%{translate:0 0;rotate:0deg}50%{translate:calc(var(--u)*-2) calc(var(--u)*-3.5);rotate:90deg}}
-/* ときどき光が横切る */
-.bg .shine{position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);animation:shine 9s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-40%}100%{left:120%}}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(calc(var(--u)*-2),calc(var(--u)*-3.5)) rotate(90deg)}}
 /* 上の紺の帯もゆっくりグラデーションが流れる */
-.band{background:linear-gradient(110deg,#0b2e5c,#123f7a,#0b2e5c,#0a2550);background-size:300% 100%;animation:bandflow 16s ease-in-out infinite alternate}
-@keyframes bandflow{to{background-position:100% 0}}
+.band{background:linear-gradient(110deg,#0b2e5c,#123f7a 55%,#0a2550)}
+/* 動くものはGPUで処理させて軽くする */
+.bg .panel,.bg .sh{will-change:transform;backface-visibility:hidden}
+.video-area{transform:translateZ(0)}
 .welcome{font-weight:900;font-size:calc(var(--u)*8.5);letter-spacing:.04em;line-height:1.2;animation:fadeUp 1s ease both}
 .welcome small{display:block;font-family:"Outfit";font-weight:600;font-size:.32em;letter-spacing:.35em;color:var(--blue);margin-bottom:.4em}
 .recep{display:flex;align-items:stretch;margin-top:calc(var(--u)*6);animation:fadeUp 1s .2s ease both}
@@ -101,7 +98,6 @@ if ('serviceWorker' in navigator) {
       <div class="panel p2"></div><div class="panel p1"></div><div class="panel p3"></div>
       <div class="lines"></div>
       <div class="sh s1"></div><div class="sh s2"></div><div class="sh s3"></div><div class="sh s4"></div>
-      <div class="shine"></div>
     </div>
     <div class="band">
       <div class="clock">
